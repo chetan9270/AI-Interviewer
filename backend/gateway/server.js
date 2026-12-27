@@ -4,9 +4,13 @@ import proxy from "express-http-proxy";
 import cors from "cors";
 import { getcurrentuser } from "./controller/userController.js";
 import isAuth from "./middleware/isAuth.js";
+import { proxyWithHeaders } from "./utils/proxyWithHeader.js";
+import cookieParser from "cookie-parser";
 
 dotenv.config();
 const app = express();
+
+app.use(cookieParser());
 
 app.use(cors({
   origin: "http://localhost:5173",
@@ -14,8 +18,13 @@ app.use(cors({
 }));
 
 app.use("/api/auth", proxy(process.env.AUTH_SERVICE_API, {
+  proxyReqPathResolver: (req) => req.url,
+}));
+
+app.use("/api/resume",isAuth,proxyWithHeaders(process.env.RESUME_SERVICE_API, {
   proxyReqPathResolver: (req) => req.originalUrl
 }));
+
 
 app.get("/api/me",isAuth,getcurrentuser)
 
