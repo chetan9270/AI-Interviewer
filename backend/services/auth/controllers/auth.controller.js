@@ -241,3 +241,4 @@ export const addCoins = async (req, res) => {
     });
   }
 };
+

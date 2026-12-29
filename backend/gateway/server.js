@@ -25,6 +25,15 @@ app.use("/api/resume",isAuth,proxyWithHeaders(process.env.RESUME_SERVICE_API, {
   proxyReqPathResolver: (req) => req.originalUrl
 }));
 
+app.use(
+  "/api/interview",
+  isAuth,
+  proxyWithHeaders(process.env.INTERVIEW_SERVICE_URL, {
+    proxyReqPathResolver: (req) => req.url,
+  })
+);
+
+
 
 app.get("/api/me",isAuth,getcurrentuser)
 
