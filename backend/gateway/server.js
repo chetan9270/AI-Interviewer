@@ -33,6 +33,10 @@ app.use(
   })
 );
 
+app.use("/api/billing",isAuth,proxyWithHeaders(process.env.BILLING_SERVICE_API, {
+  proxyReqPathResolver: (req) => req.originalUrl
+}));
+
 
 
 app.get("/api/me",isAuth,getcurrentuser)

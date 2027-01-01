@@ -1,0 +1,22 @@
+{
+  "name": "billing",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "nodemon index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-router": "^0.0.1",
+    "mongoose": "^9.14.2",
+    "nodemon": "^3.1.15",
+    "razorpay": "^2.9.9"
+  }
+}
