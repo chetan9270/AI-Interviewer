@@ -9,6 +9,7 @@ import cookieParser from "cookie-parser";
 
 dotenv.config();
 const app = express();
+app.use(express.json())
 
 app.use(cookieParser());
 
@@ -33,7 +34,7 @@ app.use(
   })
 );
 
-app.use("/api/billing",isAuth,proxyWithHeaders(process.env.BILLING_SERVICE_API, {
+app.use("/api/billing",isAuth,proxyWithHeaders(process.env.BILLING_SERVICE_URL, {
   proxyReqPathResolver: (req) => req.originalUrl
 }));
 
